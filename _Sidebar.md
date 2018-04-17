@@ -3,7 +3,7 @@
   * [Actions](Actions)
   * [Questions](Questions)
   * [Actor class extensibility](Actor-class-extensibility)
-  * [Tranquire.Selenium package](Tranquire.Selenium-package)
+  * [Tranquire.Selenium](Tranquire.Selenium-package)
     * [Targets](Targets)
     * [Selenium actions](Selenium-actions)
     * [Selenium questions](Selenium-questions)
