@@ -1,0 +1,1 @@
+The package Tranquire.Selenium contains actions and questions that wrap existing Selenium actions in `IAction` objects that you can combine, and add additional features.
