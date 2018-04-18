@@ -9,7 +9,9 @@
   * [Actor class extensibility](Actor-class-extensibility)
   * [Tranquire.Selenium](Tranquire.Selenium-package)
     * [Targets](Targets)
-<!--    * [Selenium actions](Selenium-actions)
+    * [Actor extensions for Selenium](Actor-extensions-for-Selenium)
+
+<!-- 
+   * [Selenium actions](Selenium-actions)
     * [Selenium questions](Selenium-questions)
 -->
-    * [Actor extensions for Selenium](Actor-extensions-for-Selenium)
