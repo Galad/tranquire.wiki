@@ -9,7 +9,7 @@ Such a test would look like that with Tranquire:
     // creates the actor
     var john = new Actor("John");
     var driver = new ChromeDriver();
-    john = john.CanUse(BrowseTheWeb.With(driver));
+    john = john.CanUse(WebBrowser.With(driver));
     // arrange
     var item = "Buy bread"
     // act
