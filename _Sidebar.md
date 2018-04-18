@@ -5,6 +5,7 @@
     * [CompositeAction](CompositeAction)
     * [ActionBuilder](ActionBuilder)
   * [Questions](Questions)
+    * [Implementing questions](Implementing-questions)
   * [Actor class extensibility](Actor-class-extensibility)
   * [Tranquire.Selenium](Tranquire.Selenium-package)
     * [Targets](Targets)
