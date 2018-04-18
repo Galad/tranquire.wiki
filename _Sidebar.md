@@ -1,6 +1,7 @@
 * [Home](Home)
   * [Overview](Overview)
   * [Actions](Actions)
+    * [Implementing actions](Implementing-actions)
     * [CompositeAction](CompositeAction)
     * [ActionBuilder](ActionBuilder)
   * [Questions](Questions)
