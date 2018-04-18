@@ -1,10 +1,10 @@
 # Introduction
-An actor is the core concept in Tranquire. It represents an entity that exercises the system under test (SUT). Typically a user is represented by an actor.
+An actor is the core concept in Tranquire. It represents an entity that exercises the system under test (SUT). Typically a user is represented as an actor.
 Actors can execute actions that change the state of the SUT, and ask questions about its state.
 Actions are simple objects that represent a command, while questions are objects that represent a queries.
 
 For instance, when testing a to do list web application, we can create an action that represent adding an item to the list, that we implement with Selenium. Then we can create a question that returns the items contains in the list and verify that it contains the item we just added.
-Such test would look like that with Tranquire:
+Such a test would look like that with Tranquire:
 
     // creates the actor
     var john = new Actor("John");
