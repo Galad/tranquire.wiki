@@ -1,1 +1,3 @@
-To do
+* `HighlightTargets`
+* `SlowSelenium`
+* `TakeScreenshots`
