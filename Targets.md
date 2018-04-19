@@ -23,5 +23,5 @@ Finally,  to create the `ITarget` instance, use the method `Of` where the argume
 
     var buyBreadItemTarget = itemTarget.Of("Buy bread");
 
-## Creating targets from a `IWebElement`
+## Creating a target from a `IWebElement`
 It is also possible to create a target from a Selenium `IWebElement` instance, the method `LocatedByWebElement`. Those targets will always resolve the same element, which is the one provided to the method.
