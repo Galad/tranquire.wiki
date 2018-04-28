@@ -12,29 +12,33 @@ In order to simplify implementing actions, Tranquire provides abstract classes f
 This interface is used for actions that do not require a dependency. It is recommended to inherit from the abstract class `Question<TAnswer>`.
 Here is an example of a question:
 
-    public class RemainingItems : IQuestion<int>
+```csharp
+public class RemainingItems : IQuestion<int>
+{
+    public int AnsweredBy(IActor actor)
     {
-        public int AnsweredBy(IActor actor)
-        {
-            return actor.AsksFor(TextContent.Of(ToDoPage.ToDoItemsLeftCounter).AsInteger());
-        }
-
-        public string Name => "Remaining items";
+        return actor.AsksFor(TextContent.Of(ToDoPage.ToDoItemsLeftCounter).AsInteger());
     }
+
+    public string Name => "Remaining items";
+}
+```
 
 ## Implementing `IQuestion<TAnswer, TAbility>`
 This interface is used for actions that require a dependency. It is recommended to inherit from the abstract class `Question<TAnswer, TAbility>`.
 Here is an example of a question:
 
-    /// <summary>
-    /// A question returning the page URL
-    /// </summary>
-    public class PageUrl : Question<string, WebBrowser>
+```csharp
+/// <summary>
+/// A question returning the page URL
+/// </summary>
+public class PageUrl : Question<string, WebBrowser>
+{
+    protected override string Answer(IActor actor, WebBrowser ability)
     {
-        protected override string Answer(IActor actor, WebBrowser ability)
-        {
-            return ability.Driver.Url;
-        }
-
-        public override string Name => "Page URL";
+        return ability.Driver.Url;
     }
+
+    public override string Name => "Page URL";
+}
+```
