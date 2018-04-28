@@ -1,14 +1,50 @@
 ## `HighlightTargets`
 You can highglight the html elements in a page when they are being resolved. It is useful when debugging a test.
 
-    var actor = new Actor("John").HighlightTargets()
+    var actor = new Actor("John").HighlightTargets();
 
 ## `SlowSelenium`
 You can slow down the actions that uses Selenium. It is useful to use this feature with `HighlighTargets` in order to properly see the elements highlighting.
 
-    var actor = new Actor("John").SlowSelenium(TimeSpan.FromSeconds(1))
+    var actor = new Actor("John").SlowSelenium(TimeSpan.FromSeconds(1));
 
 ## `TakeScreenshots`
-You can take a Screenshot after each Selenium action.
+You can take a Screenshot after each Selenium action. The following example save screenshots in the folder `C:\Screenshots`. The name of the screenshot will be `Add a todo item_01.jpg`, `Add a todo item_20.jpg`, etc.
 
-    var actor = new Actor("John").TakeScreenshots("Add a todo item")
+    var actor = new Actor("John").TakeScreenshots(@"C:\Screenshots", "Add a todo item");
+
+The screenshot name can be a format string:
+
+    var actor = new Actor("John").TakeScreenshots(@"C:\Screenshots", "Add a todo item - {0:000}.jpg");
+
+You can also control when the screenshots are saved. Saving them takes some time so it is useful to save them only when you want to attach them to a test, for instance when the test fail. The following example shows a test (with NUnit) that attaches screenshots when the test fails, without saving them on the disk when the test pass.
+
+    [SetUp]
+    public void SetUp()
+    {
+        this.screenshotObserver = new SaveScreenshotsToFileOnComplete(@"C:\Screenshots");
+        this.actor = new Actor("John").TakeScreenshots("Add a todo item", screenshotObserver );
+    }
+
+    [Test]
+    public void AddAToDoItem()
+    {
+        this.actor.When(Add.ToDoItem("Buy bread"));
+        // do some more actions and assertions
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if (TestContext.CurrentContext.Result.Outcome != ResultState.Success &&
+            Directory.Exists(@"C:\Screenshots"))
+        {
+            // save the screenshots on the disk
+            this.screenshotObserver.OnComplete();
+            // attach all the screenshots in the directory to the test results
+            foreach(var file in Directory.GetFiles(@"C:\Screenshots"))
+            {
+                TestContext.AddTestAttachment(file);
+            }
+        }
+    }
