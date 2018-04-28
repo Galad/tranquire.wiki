@@ -3,4 +3,6 @@ You can add reporting to all actions by using the WithReporting extension method
 
 The following example reports all the action to a InMemoryObserver, which writes its information in the provided StringBuilder :
 
-    var actor = new Actor("John").WithReporting(new InMemoryObserver(_reportingStringBuilder));
+```csharp
+var actor = new Actor("John").WithReporting(new InMemoryObserver(_reportingStringBuilder));
+```
