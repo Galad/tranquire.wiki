@@ -2,8 +2,10 @@ The package Tranquire.Selenium contains actions and questions that wrap existing
 
 Actions and questions can be used by adding the `WebBrowser` ability to the actor, using the `CanUse` method:
 
-    var driver = new ChromeDriver();
-    john = new Actor("john").CanUse(WebBrowser.With(driver));
+```csharp
+var driver = new ChromeDriver();
+john = new Actor("john").CanUse(WebBrowser.With(driver));
+```
 
 ## Built-in actions
 Built-in actions can be created via static factories in static classes.
