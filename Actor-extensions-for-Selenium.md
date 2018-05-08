@@ -59,4 +59,24 @@ public void TearDown()
 }
 ```
 
-### Adding the screenshots to the 
+### Adding the screenshots to the XML and HTML reports
+If you enabled [XML reports](Actor-class-extensibility#using-xmldocumentobserver), you can add screenshots as attachments in order to display then in the HTML report.
+To enable that, just pass the instance of `XmlDocumentObserver` to the `TakeScreenshot` method using the adapter:
+
+```csharp
+var xmlDocumentReporting = new XmlDocumentObserver();            
+var screenshotObserver = new CompositeObserver<ScreenshotInfo>(
+                new SaveScreenshotsToFileOnComplete(Path.Combine(GetTestDirectory(), "Screenshots")),
+                new ScreenshotInfoToActionAttachmentObserverAdapter(xmlDocumentReporting)
+                );
+var actor = new Actor("John")
+                    .WithReporting(xmlDocumentReporting)
+                    .TakeScreenshots(screenshotName, screenshotObserver)                           
+                    .CanUse(WebBrowser.With(driver));
+// run the test
+// ...
+
+screenshotObserver.OnCompleted();
+xmlDocumentReporting.GetXmlDocument().SaveFile("actionReport.xml");
+File.WriteAllText("actionReport.html", xmlDocumentReporting.GetHtmlDocument());
+```
