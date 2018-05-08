@@ -80,3 +80,13 @@ Here is an example of an XML document:
   </question>
 </root>
 ```
+
+### HTML report (.NET Framework)
+You can also generate an HTML report from the `XmlDocumentObserver` instance:
+```csharp
+var xmlDocumentReporting = new XmlDocumentObserver();
+var actor = new Actor("John").WithReporting(xmlDocumentReporting);
+// run the test
+var htmlReport = xmlDocumentReporting.GetHtmlDocument();
+File.WriteAllText("actorReport.html", htmlReport);
+```
