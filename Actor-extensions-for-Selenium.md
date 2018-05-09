@@ -12,6 +12,24 @@ You can slow down the actions that uses Selenium. It is useful to use this featu
 var actor = new Actor("John").SlowSelenium(TimeSpan.FromSeconds(1));
 ```
 
+## `WithSeleniumReporting`
+This extension method offers a simplified way to configure reporting for Tranquire.
+It combines `TakeScreenshots` and `WithReporting` extension methods.
+It returns a `ISeleniumReporter` instance that can be used to get the report and save the screenshots on the disk.
+
+```csharp
+new Actor("John")
+        .WithSeleniumReporting(
+              @"C:\Screenshots",
+              "Screenshots_{0:00}",
+              out var seleniumReporter,
+              new DebugObserver(),
+              new ConsoleObserver()
+              );
+```
+
+See [`TakeScreenshot`](#takescreenshots) and [`WithReporting`](Actor-class-extensibility#withreporting) for more details on how reporting works.
+
 ## `TakeScreenshots`
 You can take a Screenshot after each Selenium action. The following example save screenshots in the folder `C:\Screenshots`. The name of the screenshot will be `Add a todo item_01.jpg`, `Add a todo item_20.jpg`, etc.
 
