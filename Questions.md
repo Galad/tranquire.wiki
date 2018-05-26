@@ -12,3 +12,13 @@ var question = new PageUrl().Select(url => new Uri(url));
 ```csharp
 var action = Questions.FromResult("test");
 ```
+
+## `Questions.Create`
+`Actions.Create` can be used to create a question without having to implement an `IQuestion` interface.
+
+```csharp
+var action = Questions.Create("Get items", actor => 
+{
+    return actor.AskFor(TextContent.Of(ToDoItemTarget).Value));
+});
+```
