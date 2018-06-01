@@ -43,7 +43,7 @@ actor.When(ToDoItem.DeleteAToDoItem(item));
 ```
 
 # Actions
-An action is implemented using `IAction<TResult>` or `IAction<TGiven, TWhen, TResult>`. You can also inherit from `ActionUnit` if the action does not produce any value.
+An action is implemented using `IAction<TResult>` or `IAction<TAbility, TResult>`. You can also inherit from `ActionUnit` if the action does not produce any value.
 
 Here is an example of an action, implemented with inheriting from `ActionUnit`
 
@@ -87,7 +87,7 @@ public class DisplayedItems : Question<ImmutableArray<string>>
 # Abilities
 Sometimes, an action or a question requires a particular ability to be implemented. For instance, actions created with Selenium requires to have a WebDriver (which is represented by the `WebBrowser` ability in Tranquire.Selenium).
 You can register an ability on the actor by using the `CanUse` method. The instance passed to the `CanUse` method will be available to all actions and questions that requires it.
-To implement an action or a question with an ability, you can implement the `IAction<TGiven, TWhen, TResult>` or `IQuestion<TAnswer, TAbility>` interfaces respectively.
+To implement an action or a question with an ability, you can implement the `IAction<TAbility, TResult>` or `IQuestion<TAnswer, TAbility>` interfaces respectively.
 The method to implement will have an additional argument called `ability`.
 Examples:
 
