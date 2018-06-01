@@ -1,8 +1,8 @@
 ## Introduction
 ### Interfaces
-There are 2 interfaces that represent an action: `IAction<T>` and `IAction<TGiven, TWhen, T>`.
+There are 2 interfaces that represent an action: `IAction<T>` and `IAction<TAbility, T>`.
 You should choose to implement `IAction<T>` when your action does not have any direct dependency. Typically, you can choose to implement this interface when the action only call other actions.
-On the other hand, you should choose to implement `IAction<TGiven, TWhen, T>` when your action requires a direct dependency, for instance a Selenium `WebDriver` instance.
+On the other hand, you should choose to implement `IAction<TAbility, T>` when your action requires a direct dependency, for instance a Selenium `WebDriver` instance.
 
 ### Methods to implement
 The `IAction` interfaces require to implement 2 methods, `ExecuteGiven` and `ExecuteWhen`, and the property `Name`.
@@ -72,15 +72,14 @@ public class AddItemWithId : Action<string>
 }
 ```
 
-## Implementing `IAction<TGiven, TWhen, T>`
+## Implementing `IAction<TAbility, T>`
 This interface is used for actions that require a dependency.
 It is recommended to use one of the following abstract class:
 * ActionUnit<T>
-* Action<T, TResult>
-* Action<TGiven, TWhen, TResult>
+* Action<TAbility, TResult>
 
 ### `ActionUnit<T>`
-The abstract class `Action<T, TResult>` can be used to implement an action that require the same ability for the Given and When context, and does not return a result.
+The abstract class `Action<TAbility, TResult>` can be used to implement an action that require an ability, and does not return a result.
 Here is an example:
 
 ```csharp
@@ -105,8 +104,5 @@ public sealed class Clear : ActionUnit<WebBrowser>
 }
 ```
 
-### `Action<T, TResult>`
-The abstract class `Action<T, TResult>` can be used to implement an action that require the same ability for the Given and When context, and returns a result.
-
-### `Action<TGiven, TWhen, TResult>`
-The abstract class `Action<T, TResult>` can be used to implement an action that require a different ability for the Given and When context, and returns a result.
+### `Action<TAbility, TResult>`
+The abstract class `Action<TAbility, TResult>` can be used to implement an action that require an ability, and returns a result.
