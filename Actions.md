@@ -30,3 +30,17 @@ var action = Actions.Create("Add an item", actor =>
     actor.Execute(Click.On(AddButton));
 });
 ```
+
+## `Actions.CreateDispatched`
+`Actions.CreateDispatched` can be used to create an action that execute different actions according to the context.
+You need to provide 2 actions to the method, one for the Given context and the other one for the When context.
+You can use this type of action to execute an action that have the same result but by a different mean. Typically, in the Given phase of the test, how the action is executed is not relevant, what counts is the end result. So you can provide a faster way to obtain the same result, for instance by using an API, or even directly inserting records in the database.
+
+```csharp
+var givenAction = Add.ItemByApi("buy some milk");
+var whenAction = Add.Item("buy some milk");
+var action = Actions.CreateDispatched("Add the item 'buy some milk'", givenAction, whenAction);
+
+Actor.Given(action); // uses givenAction
+Actor.When(action); // uses whenAction
+```
