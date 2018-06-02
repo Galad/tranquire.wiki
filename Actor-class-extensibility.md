@@ -43,41 +43,45 @@ xmlDocumentReporting.GetXmlDocument().Save("actorReport.xml");
 Here is an example of an XML document:
 
 ```xml
-<root start-date="05/08/2018 17:20:17 +02:00" end-date="01/01/0001 00:00:00 +00:00" duration="-2147483648" name="Test" has-error="false">
-  <attachments />
-  <action start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:00 +00:00" duration="989" name="Navigate to http://localhost:57897/ToDo/index.html" has-error="false">
-    <attachments>
-      <attachment filepath="Add an item_01.jpg" description="" />
-    </attachments>
-  </action>
-  <action start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:04 +00:00" duration="4602" name="Add item 'buy some milk'" has-error="false">
-    <attachments />
-    <action start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:02 +00:00" duration="2323" name="Enter the value 'buy some milk' into 'New todo item input'" has-error="false">
+<root start-date="06/02/2018 21:48:42 +00:00" end-date="06/02/2018 21:48:53 +00:00" duration="11208" name="Test" has-error="false">
+  <given start-date="06/02/2018 21:48:42 +00:00" end-date="06/02/2018 21:48:44 +00:00" duration="1472" name="Given Navigate to http://localhost:57897/ToDo/index.html" has-error="false">
+    <action start-date="06/02/2018 21:48:42 +00:00" end-date="06/02/2018 21:48:44 +00:00" duration="1468" name="Navigate to http://localhost:57897/ToDo/index.html" has-error="false">
       <attachments>
-        <attachment filepath="Add an item_02.jpg" description="" />
+        <attachment filepath="Add an item_01.jpg" description="" />
       </attachments>
     </action>
-    <action start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:02 +00:00" duration="2276" name="Enter the value '' into 'New todo item input'" has-error="false">
-      <attachments>
-        <attachment filepath="Add an item_03.jpg" description="" />
-      </attachments>
-    </action>
-  </action>
-  <question start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:04 +00:00" duration="4844" name="Displayed items" has-error="false">
-    <attachments>
-      <attachment filepath="Add an item_06.jpg" description="" />
-    </attachments>
-    <question start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:04 +00:00" duration="4600" name="What are the state of the elements identified by To do item (By.CssSelector: ul.todo-list li) ?" has-error="false">
-      <attachments>
-        <attachment filepath="Add an item_05.jpg" description="" />
-      </attachments>
-      <question start-date="01/01/0001 00:00:00 +00:00" end-date="01/01/0001 00:00:02 +00:00" duration="2292" name="What is the state of the element identified by To do item name (By.CssSelector: div label) ?" has-error="false">
+  </given>
+  <when start-date="06/02/2018 21:48:44 +00:00" end-date="06/02/2018 21:48:48 +00:00" duration="4603" name="When Add item 'buy some milk'" has-error="false">
+    <action start-date="06/02/2018 21:48:44 +00:00" end-date="06/02/2018 21:48:48 +00:00" duration="4602" name="Add item 'buy some milk'" has-error="false">
+      <action start-date="06/02/2018 21:48:44 +00:00" end-date="06/02/2018 21:48:46 +00:00" duration="2302" name="Enter the value 'buy some milk' into 'New todo item input'" has-error="false">
         <attachments>
-          <attachment filepath="Add an item_04.jpg" description="" />
+          <attachment filepath="Add an item_02.jpg" description="" />
+        </attachments>
+      </action>
+      <action start-date="06/02/2018 21:48:46 +00:00" end-date="06/02/2018 21:48:48 +00:00" duration="2295" name="Enter the value '' into 'New todo item input'" has-error="false">
+        <attachments>
+          <attachment filepath="Add an item_03.jpg" description="" />
+        </attachments>
+      </action>
+    </action>
+  </when>
+  <then start-date="06/02/2018 21:48:48 +00:00" end-date="06/02/2018 21:48:53 +00:00" duration="4830" name="Then verifies the answer of Displayed items" has-error="false" outcome="pass">
+    <question start-date="06/02/2018 21:48:48 +00:00" end-date="06/02/2018 21:48:53 +00:00" duration="4811" name="Displayed items" has-error="false">
+      <question start-date="06/02/2018 21:48:48 +00:00" end-date="06/02/2018 21:48:53 +00:00" duration="4585" name="What are the state of the elements identified by To do item (By.CssSelector: ul.todo-list li) ?" has-error="false">
+        <question start-date="06/02/2018 21:48:49 +00:00" end-date="06/02/2018 21:48:52 +00:00" duration="2286" name="What is the state of the element identified by To do item name (By.CssSelector: div label) ?" has-error="false">
+          <attachments>
+            <attachment filepath="Add an item_04.jpg" description="" />
+          </attachments>
+        </question>
+        <attachments>
+          <attachment filepath="Add an item_05.jpg" description="" />
         </attachments>
       </question>
+      <attachments>
+        <attachment filepath="Add an item_06.jpg" description="" />
+      </attachments>
     </question>
-  </question>
+  </then>
 </root>
 ```
 
