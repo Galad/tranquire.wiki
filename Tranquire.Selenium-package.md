@@ -21,6 +21,13 @@ Here is the list of available actions:
 * `UsingIFrame`
 * `Wait`
 
+### `Wait` actions
+* `Wait.During`. Waits during the specified amount of time.
+* `Wait.Until(target)`. Perform wait actions conditioned on an action. Available conditions are:
+  * `IsVisible`
+  * `IsNotVisible`
+  * `IsPresent`
+
 ## Built-in questions
 Just like actions, built-in questions can be created via static factories in static classes.
 Here is the list of available questions:
@@ -31,6 +38,7 @@ Here is the list of available questions:
 * `HtmlAttribute`
 * `Page.Title`
 * `Page.Url`
+* `Page.Html`
 * `Presence`
 * `Selected`
 * `SelectedValue`
