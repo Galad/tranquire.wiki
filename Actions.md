@@ -10,6 +10,15 @@ var action = Click.On(button).If(() => true);
 var action = Click.On(button).If((WebBrowser webBrowser) => webBrowser.Url().Contains(something));
 ```
 
+## `SelectMany` extension method
+The `SelectMany` extension method allows to create an action or a question that depends on the result of another action.
+
+```csharp
+// CreateItem is an action that creates an item with a server generated name
+var action = CreateItem().SelectMany(itemName => SelectItem(itemName));
+var question = CreateItem().SelectMany(itemName => IsItemSelected(itemName));
+```
+
 ## `Actions.Empty` action
 `Actions.Empty` represents an action that has no effect.
 ## `Actions.FromResult`
