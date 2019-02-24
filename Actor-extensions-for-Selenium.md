@@ -20,15 +20,18 @@ It returns a `ISeleniumReporter` instance that can be used to get the report and
 ```csharp
 new Actor("John")
         .WithSeleniumReporting(
-              @"C:\Screenshots",
-              "Screenshots_{0:00}",
-              out var seleniumReporter,
-              new DebugObserver(),
-              new ConsoleObserver()
+              new SeleniumReportingConfiguration(@"C:\Screenshots", "Screenshots_{0:00}")
+                  .AddTextObservers(new DebugObserver(), new ConsoleObserver()),              
+              out var seleniumReporter
               );
 ```
 
 See [`TakeScreenshot`](#takescreenshots) and [`WithReporting`](Actor-class-extensibility#withreporting) for more details on how reporting works.
+
+The available transformations of the configurations are:
+* `AddTextObservers`
+* `WithCanNotify`
+* `WithTakeScreenshotStrategy`
 
 ## `TakeScreenshots`
 You can take a Screenshot after each Selenium action. The following example save screenshots in the folder `C:\Screenshots`. The name of the screenshot will be `Add a todo item_01.jpg`, `Add a todo item_20.jpg`, etc.
@@ -98,3 +101,10 @@ screenshotObserver.OnCompleted();
 xmlDocumentReporting.GetXmlDocument().SaveFile("actionReport.xml");
 File.WriteAllText("actionReport.html", xmlDocumentReporting.GetHtmlDocument());
 ```
+
+## `TakeScreenshots` strategy
+You can optionally specify how and when the screenshots are taken, by passing a `ITakeScreenshotStrategy`.
+The available strategies are:
+* `AlwaysTakeScreenshotStrategy`. Take a screenshot when each action with a `WebBrowser` ability is executed.
+* `TakeScreenshotOnErrorStrategy`. Take a screenshot when any action throws an exception.
+* `TakeSampleScreenshotsStrategy`. Take a screenshot every x action with a `WebBrowser` ability is executed, and when the action throws an exception.
