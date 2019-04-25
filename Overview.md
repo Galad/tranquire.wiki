@@ -14,9 +14,9 @@ john = john.CanUse(WebBrowser.With(driver));
 // arrange
 var item = "Buy bread"
 // act
-actor.When(ToDoItem.AddAToDoItem(item));
+john.When(ToDoItem.AddAToDoItem(item));
 // assert
-var actual = actor.AsksFor(TheItems.Displayed());
+var actual = john.AsksFor(TheItems.Displayed());
 Assert.That(actual, Contains.Item(item));
 ```
 
@@ -37,9 +37,9 @@ In Tranquire, actions are executed in one of the 2 contexts: Given and When. The
 
 ```csharp
 // arrange
-actor.Given(ToDoItem.AddAToDoItem(item));
+john.Given(ToDoItem.AddAToDoItem(item));
 // act
-actor.When(ToDoItem.DeleteAToDoItem(item));
+john.When(ToDoItem.DeleteAToDoItem(item));
 ```
 
 # Actions
@@ -61,8 +61,8 @@ public class AddAToDoItem : ActionUnit
 
     protected override void ExecuteWhen(IActor actor)
     {
-        actor.Execute(Enter.TheValue(item).Into(ToDoPage.NewToDoItemInput));
-        actor.Execute(Hit.Enter().Into(ToDoPage.NewToDoItemInput));
+        john.Execute(Enter.TheValue(item).Into(ToDoPage.NewToDoItemInput));
+        john.Execute(Hit.Enter().Into(ToDoPage.NewToDoItemInput));
     }
 }
 ```
