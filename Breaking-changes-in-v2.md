@@ -9,6 +9,8 @@ This page describes the breaking changes in v2. (See [issues](https://github.com
 * Class `Question` renamed to `QuestionBase`
 * Invert order of generic parameters of interface `IQuestion<out TAnswer, in TAbility>` to `IQuestion<in TAbility, out TAnswer>`
 * Methods that were marked as Obsolete are now removed
+
+# Other changes
 * Tranquire package supports only .NET standard 2.0
 * Tranquire.Selenium package supports only .NET standard 2.0
 * Tranquire.NUnit package supports only .NET standard 2.0
