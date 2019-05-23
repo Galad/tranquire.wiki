@@ -1,5 +1,6 @@
 * [Home](Home)
   * [Overview](Overview)
+  * [Breaking changes in v2](Breaking-changes-in-v2)
   * [Actions](Actions)
     * [Implementing actions](Implementing-actions)
     * [CompositeAction](CompositeAction)
