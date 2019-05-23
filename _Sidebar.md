@@ -11,6 +11,7 @@
   * [Tranquire.Selenium](Tranquire.Selenium-package)
     * [Targets](Targets)
     * [Actor extensions for Selenium](Actor-extensions-for-Selenium)
+    * [UI models](UI-models)
 
 <!-- 
    * [Selenium actions](Selenium-actions)
