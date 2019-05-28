@@ -12,6 +12,7 @@
     * [Targets](Targets)
     * [Actor extensions for Selenium](Actor-extensions-for-Selenium)
     * [UI models](UI-models)
+  * [Demo application](https://github.com/Galad/tranquire/wiki/Demo-application:-ToDoList)
 
 <!-- 
    * [Selenium actions](Selenium-actions)
