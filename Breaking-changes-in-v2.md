@@ -8,6 +8,8 @@ This page describes the breaking changes in v2. (See [issues](https://github.com
 * Class `Action` renamed to `ActionBase`
 * Class `Question` renamed to `QuestionBase`
 * Invert order of generic parameters of interface `IQuestion<out TAnswer, in TAbility>` to `IQuestion<in TAbility, out TAnswer>`
+* `SelectMany`* classes were made internal
+* `IVerifies.Then` method takes a `Func<TAnswer, TResult> verifyAction` instead of a `Action<TAnswer> verifyAction`
 * Methods that were marked as Obsolete are now removed
 
 # Other changes
