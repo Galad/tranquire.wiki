@@ -86,7 +86,15 @@ public class DisplayedItems : Question<ImmutableArray<string>>
 
 # Abilities
 Sometimes, an action or a question requires a particular ability to be implemented. For instance, actions created with Selenium requires to have a WebDriver (which is represented by the `WebBrowser` ability in Tranquire.Selenium).
-You can register an ability on the actor by using the `CanUse` method. The instance passed to the `CanUse` method will be available to all actions and questions that requires it.
+You can register an ability on the actor by using the `CanUse` method:
+```csharp
+actor.CanUse(WebBrowser.With(CreateDriver()));
+// it also support registering abilities lazily
+actor.CanUse(new Lazy<WebBrowser>(() => WebBrowser.With(CreateDriver())));
+```
+
+The instance passed to the `CanUse` method will be available to all actions and questions that requires it.
+
 To implement an action or a question with an ability, you can implement the `IAction<TAbility, TResult>` or `IQuestion<TAnswer, TAbility>` interfaces respectively.
 The method to implement will have an additional argument called `ability`.
 Examples:
