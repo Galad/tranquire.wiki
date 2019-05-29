@@ -100,3 +100,5 @@ The class created from `ActionTags.Create(levels)` contains what tags are availa
 The priority here is determined by the position in the array, so in `{ TestLevel.UI, TestLevel.Api }`, a UI action will more likely be executed in a `When` or `Then` context, while an API action will more likely be executed in the `Given context`.
 
 This allows some flexibility. You can decide to implement only the UI action action. In this case it will be executed, even in the `Given` context, since there is no API action available.
+
+# Organizing the automation API
