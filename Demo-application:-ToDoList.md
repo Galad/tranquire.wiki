@@ -102,3 +102,51 @@ The priority here is determined by the position in the array, so in `{ TestLevel
 This allows some flexibility. You can decide to implement only the UI action action. In this case it will be executed, even in the `Given` context, since there is no API action available.
 
 # Organizing the automation API
+The API is composed of static classes that provide static factories of actions and questions.
+It is organized around 2 layers: a top layer, which is the entry point for consumers, and compose actions of a lower layer that represents the test levels. This lower layer represents the test levels as separate namespaces, but they can very well be represented by separate projects.
+
+## Top layer
+The top layer provides factories in static classes that take a verb as a name. They provide methods that represents the action that is performed on the system. The API follows the pattern `[Verb].[Action](parameters)`. The goal is to provide a natural API for the consumer, that looks like a sentence.
+* Add.TheToDoItem(title)
+* Add.TheToDoItems(title)
+* Remove.TheToDoItem(title)
+* Get.ToDoItems
+* Get.RemainingItems
+Those methods do only the composition of the test level layer actions.
+The data model is also provided by this layer (here in the `Model` namespace).
+
+## Test level layer
+The test level layer provides also a set of static factories following the same pattern, but the implementation of those methods will return actions that do actual work.
+For instance for the API, the method `Add.TheToDoItem` is:
+```csharp
+public static IAction<Task> TheToDoItem(string title) => new AddToDoItem(title);
+
+public class AddToDoItem : ActionBase<HttpClient, Task>
+{
+    public AddToDoItem(string title)
+    {
+        Title = title;
+    }
+
+    public override string Name => $"Add the to-do item {Title}";
+
+    public string Title { get; }
+
+    protected override async Task ExecuteWhen(IActor actor, HttpClient ability)
+    {
+        var response = await ability.PostAsync("api/todoitem", new StringContent(JsonConvert.SerializeObject(Title), Encoding.UTF8, "application/json"));
+        response.EnsureSuccessStatusCode();
+    }
+}
+```
+
+## UI Test level layer
+The UI level is more complex because it requires more interaction with the system.
+The actions and questions are still represented as static factories.
+Internally though, we need to represent how the UI is designed in order to build the actions.
+
+For instance, adding an item is done on the to-do page, typing text in an input and pressing the enter key.
+So we represent the UI component, in this case the `ToDoPage`, where we make available the possible actions and questions, in this case the method `AddToDoItem`.
+This method uses the target `NewToDoItemInput` that represents the input. Note that the target should be kept private to the component class, which should only expose actions and questions.
+
+Generally you will have several level of components, for instance page -> business component -> framework component.
