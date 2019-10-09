@@ -7,7 +7,7 @@ On the other hand, you should choose to implement `IAction<TAbility, T>` when yo
 ### Methods to implement
 The `IAction` interfaces require to implement 2 methods, `ExecuteGiven` and `ExecuteWhen`, and the property `Name`.
 The name is a string value that allow to identify what an action does, and is used in the logs.
-The methods `ExecuteGiven` and `ExecuteWhen` allow you do define different way to perform the action, depending of whether the first action was called with the `Given` or the `When` method.
+The methods `ExecuteGiven` and `ExecuteWhen` allow you do define different way to perform the action, depending on whether the first action was called with the `Given` or the `When` method.
 
 Each methods provides a `IActor` instance, that you can use to execute other actions.
 

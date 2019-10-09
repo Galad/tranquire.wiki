@@ -14,7 +14,7 @@ Tranquire provides the following observers of string:
 You can create your own just by implementing `IObserver<string>`.
 
 ## Using a `IObserver<ActionNotification>`
-You can pipe the result of a `ReportingInfo` to one of the `IObserver<string>` implementation. You might want to do that if you want to provide a custom notificiation message format.
+You can pipe the result of a `ReportingInfo` to one of the `IObserver<string>` implementation. You might want to do that if you want to provide a custom notification message format.
 ```csharp
 var actor = new Actor("John").WithReporting(
                               new RenderedReportingObserver(

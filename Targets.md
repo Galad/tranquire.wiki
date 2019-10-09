@@ -1,4 +1,4 @@
-Targets are a mean to represent a element on the user interface without needing to know how this element is resolved. In Tranquire.Selenium, they are represent with the `ITarget` interface.
+Targets are a mean to represent an element on the user interface without needing to know how this element is resolved. In Tranquire.Selenium, they are represent with the `ITarget` interface.
 
 Targets can be used in one of the built-in action, such as `Click`.
 
@@ -12,7 +12,7 @@ var addButton = Target.The("Add button").LocatedBy(By.Id("add"));
 The `LocatedBy` method takes a Selenium `By` object, so you can use any locator supported by Selenium.
 
 ## Targets with parameters
-Some targets needs a selector that can only be known during the test execution. For instance, if after adding an item in a list we want to click on it, we might the item name to be able to identify it properly.
+Some targets needs a selector that can only be known during the test execution. For instance, if after adding an item in a list we want to click on it, we might give the item a name to be able to identify it properly.
 
 Tranquire.Selenium provides the `ITargetWithParameter` interface that allows to create a target by giving additional parameters, such as the item name. To create a `ITargetWithParameter` instance, you can just use the `LocatedBy` overload:
 

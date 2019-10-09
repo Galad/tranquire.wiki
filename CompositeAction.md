@@ -1,7 +1,7 @@
 A composite action, represented by the abstract class `CompositeAction` is an action that is composed of multiple actions.
 
 ## Implementing a composite action
-You can inherit from it to create more complex actions, just by passing a array of actions.
+You can inherit from it to create more complex actions, just by passing an array of actions.
 
 Here is an example:
 

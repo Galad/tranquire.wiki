@@ -20,7 +20,7 @@ var actual = john.AsksFor(TheItems.Displayed());
 Assert.That(actual, Contains.Item(item));
 ```
 
-Actions and questions can be combined to create more complex a actions. So you can easily create an action that add multiple items by reusing `ToDoItem.AddAToDoItem`.
+Actions and questions can be combined to create more complex actions. So you can easily create an action that add multiple items by reusing `ToDoItem.AddAToDoItem`.
 # Actor
 
 In Tranquire, an actor is represented with the `Actor` class.
@@ -68,7 +68,7 @@ public class AddAToDoItem : ActionUnit
 ```
 
 # Questions
-A question is implementing using `IQuestion<TAnswer>` or `IQuestion<TAnswer, TAbility>`. You can also inherit from `Question<TAnswer>` or `Question<TAnswer, TAbility>`.
+A question is implemented using `IQuestion<TAnswer>` or `IQuestion<TAnswer, TAbility>`. You can also inherit from `Question<TAnswer>` or `Question<TAnswer, TAbility>`.
 
 Here is an example of a question, implemented by inheriting from `Question<T>`:
 
