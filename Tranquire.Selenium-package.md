@@ -47,6 +47,8 @@ Here is the list of available questions:
 * `Value`
 * `Visibility`
 
+[More details here](https://github.com/Galad/tranquire/wiki/Selenium-questions)
+
 <!-- 
 ### `Click.On`
 This action provides a way to click on a `ITarget`.
