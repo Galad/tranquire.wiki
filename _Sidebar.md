@@ -10,11 +10,11 @@
   * [Actor class extensibility](Actor-class-extensibility)
   * [Tranquire.Selenium](Tranquire.Selenium-package)
     * [Targets](Targets)
+    * [Selenium questions](Selenium-questions)
     * [Actor extensions for Selenium](Actor-extensions-for-Selenium)
     * [UI models](UI-models)
   * [Demo application](https://github.com/Galad/tranquire/wiki/Demo-application:-ToDoList)
 
 <!-- 
    * [Selenium actions](Selenium-actions)
-    * [Selenium questions](Selenium-questions)
 -->
