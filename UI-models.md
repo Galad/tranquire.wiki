@@ -1,6 +1,8 @@
 # UI models
 UI models allows to map elements of the user interfaces to .NET classes easily. This is useful if you have multiple elements on the user interface that makes sense to group in a an object. For instance you can represent a list of github issues, composed of a title, author, creation date and so on in a list of `Issue` objects.
 
+![image](https://github.com/Galad/tranquire/assets/2237019/b0598c9f-f0f8-4bd6-aa26-c43b12f7d125)
+
 # Creating a model
 
 Create a class that represent the elements on the UI, for instance a Github issue. Use the attribute `Target` to indicates how to locate the element on the user interface.
